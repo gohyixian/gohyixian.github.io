@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goh Yi Xian: I make messy things useful</title>
+<meta name="description" content="Industrial and Systems Engineering student at NUS and incoming Product Manager Intern at Shopee. See what six months of train taps say about Singapore.">
+<link rel="canonical" href="https://yixian3699-maker.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yixian3699-maker.github.io/">
+<meta property="og:title" content="Goh Yi Xian: I make messy things useful">
+<meta property="og:description" content="Industrial and Systems Engineering student at NUS and incoming Product Manager Intern at Shopee. See what six months of train taps say about Singapore.">
+<meta property="og:image" content="https://yixian3699-maker.github.io/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Goh Yi Xian at Gardens by the Bay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Goh Yi Xian: I make messy things useful">
+<meta name="twitter:description" content="Industrial and Systems Engineering student at NUS and incoming Product Manager Intern at Shopee. See what six months of train taps say about Singapore.">
+<meta name="twitter:image" content="https://yixian3699-maker.github.io/images/preview.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/stations.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.bill:first-of-type { opacity: 1; visibility: visible; } .detail[hidden] { display: block !important; }</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+<symbol id="li" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+</svg>
+<nav aria-label="Main" data-on="home"><div><a href="#home">Home</a><a href="#projects">Projects</a><a href="#jobs">Jobs</a><a href="#about">About me</a><button type="button" id="hold"></button></div></nav>
+<main>
+<div data-view="main">
+
+<div class="panel" id="home"><div class="in"><section class="view home">
+<div>
+<h1 tabindex="-1">Goh Yi Xian</h1>
+<p class="line"><span class="sr">I make messy things useful.</span><span aria-hidden="true">I make messy things <span class="flip" id="flip"><span>clear.</span><span>simple.</span><span>easy.</span><span class="on">useful.</span></span></span></p>
+<dl class="facts3"><div><dt>Now</dt><dd>Industrial and Systems Engineering, NUS<small>First Class Honours (current standing), NUS Merit Scholarship, Minor in Data Engineering. Expected graduation May 2029.</small></dd></div><div><dt>Next</dt><dd>Product Manager Intern, Shopee<small>Supply Chain, January to April 2027</small></dd></div><div><dt>After</dt><dd>Looking for a product management internship<small>1 May to end July or early August 2027</small></dd></div></dl>
+<ul class="icons">
+<li><a href="mailto:yixian3699@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a></li>
+<li><a href="https://wa.me/6598127631" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a></li>
+<li><a href="https://linkedin.com/in/goh-yixian" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a></li>
+<li><a href="https://github.com/yixian3699-maker" aria-label="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a></li>
+</ul>
+</div>
+<img class="me" src="images/me.jpg" fetchpriority="high" width="800" height="1000" alt="Yi Xian leaning on a walkway railing at Gardens by the Bay at sunset, with the Supertrees behind">
+</section></div></div>
+
+<div class="panel" id="projects"><div class="in"><section class="show" aria-label="Projects">
+<article class="bill"><canvas id="day" aria-hidden="true"></canvas><p class="clock" aria-hidden="true"><b id="hr">8am</b><span class="up">arriving</span><span class="dn">leaving</span></p>
+<div class="txt"><h2>Train<br>Taps</h2><p class="meta"><b>2026</b><span>Solo project</span><span class="tagb">Includes a PRD</span></p><p>185 stations of train taps, and my proposal for helping planners pick where to act next.</p><p class="btns"><a class="go" href="#mrt">Open</a><a class="git" href="https://github.com/yixian3699-maker/sg-mrt-ridership-analytics">GitHub</a></p></div></article>
+<article class="bill"><img class="art team" loading="lazy" src="images/team.jpg" width="1092" height="580" alt="The four-person hackathon team standing in front of the Nebula X Hackathon 2026 backdrop">
+<div class="txt"><h2>Nebula<br class="wide"> X</h2><p class="meta"><b>2026</b><span>Team hackathon</span><span class="tagb">Tested on unseen data</span></p><p>One second of vibration in. A plain verdict on the track out. I built the model that decides.</p><p class="btns"><a class="go" href="#nebula">Open</a><a class="git" href="https://github.com/clarissatjx/gamora-x">GitHub</a></p></div></article>
+<article class="bill"><div class="chat phone art tgcard" aria-hidden="true"><div class="tgh"><span class="ava">🐻</span><div class="nm2"><b>Mr Specs</b><span>bot</span></div></div><div class="log"><div class="b"><span class="tx">Choose category:</span><span class="tm">20:31</span></div><div class="cats"><span>🍔 Food</span><span>🚆 Transport</span><span>🎟 Activities</span><span>🛍 Shopping</span></div><div class="b"><span class="tx">Send expense like:
+1050 ramen</span><span class="tm">20:31</span></div><div class="b u"><span class="tx">1050 ramen</span><span class="tm">20:31<svg viewBox="0 0 18 11"><path d="M1 6l4 4 8-9M8 9l1 1 8-9"/></svg></span></div><div class="b"><span class="tx">✅ K. I saved liao: food
+1050 yen (SGD $8.40): ramen</span><span class="tm">20:31</span></div></div></div>
+<div class="txt"><h2>Jap<br>Bot</h2><p class="meta"><b>2026</b><span>Telegram bot</span><span class="tagb">2 users</span></p><p>Nobody keeps an expense sheet going for long. So I made it feel like texting a friend.</p><p class="btns"><a class="go" href="#japbot">Open</a><a class="git" href="https://github.com/yixian3699-maker/JapBot">GitHub</a></p></div></article>
+<div class="shelf"><h3>Projects</h3><div class="row"><a href="#mrt"><svg id="thumbmap" viewBox="225 40 560 315" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Train Taps</b></a><a href="#nebula"><img loading="lazy" src="images/team.jpg" data-team alt=""><b>Nebula X</b></a><a href="#japbot"><span class="mini" aria-hidden="true"><i>1050 ramen</i><i>680 coffee</i></span><b>JapBot</b></a></div></div>
+</section></div></div>
+
+<div class="panel" id="jobs"><div class="in"><section class="view work">
+<h2>Jobs so far</h2>
+<div class="slabs">
+<article class="s-pm"><p class="when">January to April 2027</p><h3>Product Manager Intern</h3><p>Shopee, Supply Chain. Part-time.</p></article>
+<article class="s-tut"><p class="when">Since Nov 2024</p><h3>Tutor</h3><p>EduFirst. I plan lessons around what each student is stuck on.</p></article>
+<article class="s-med"><p class="when">Mar 2023 to Jan 2025</p><h3>Medic</h3><p>21 SA. I kept records for about 90 servicemen and compiled the monthly fitness report.</p></article>
+<article class="s-next"><div><h3>What I'm looking for next</h3><p>A product management internship, from 1 May 2027 to the end of July or early August.</p></div><a href="mailto:yixian3699@gmail.com">Email me</a></article>
+</div></section></div></div>
+
+<div class="panel" id="about"><div class="in"><section class="view about">
+<h2>Anyone can build things now. <span>I'm learning what makes people use them.</span></h2>
+<div class="tiles">
+<article class="t t-knot" id="knot"><canvas></canvas><div class="cap"><h3>People bring me problems</h3><div class="more" hidden><p>Anything inefficient bugs me. When a friend wanted to track her spending in Japan, I built a bot so she could just text it.</p></div></div><button type="button" class="open" aria-label="People bring me problems. Read more"></button><button type="button" class="shut" hidden>Close</button></article>
+<article class="t t-run"><img loading="lazy" src="images/marathon.jpg" width="700" height="920" alt="Yi Xian at the 2026 Singapore marathon finisher wall, wearing a medal and holding a finisher board"><div class="cap"><h3>I ran 42 km</h3><div class="more" hidden><p>Singapore Marathon, December 2026. Finished it, medal and all.</p><p>It's the least efficient way to end up near where you started.</p></div></div><button type="button" class="open" aria-label="I ran 42 kilometres. Read more"></button><button type="button" class="shut" hidden>Close</button></article>
+<article class="t t-squash" id="squash" tabindex="-1" aria-label="Squash rally"><canvas></canvas><div class="cap"><h3>Squash vice captain</h3><div class="more" hidden><p id="rally" class="score">Your serve. Move the racket.</p><p>Raffles Hall Squash Team, 15 players. Before that I was on my block's committee. We planned 3 events and ran 11.</p></div></div><button type="button" class="open" aria-label="Squash vice captain. Play a rally"></button><button type="button" class="shut" hidden>Close</button></article>
+<article class="t t-word" id="word"><div class="let" role="group" aria-label="Six letters. Pick two to swap them"></div><div class="cap"><h3 id="wh">Three puzzles a day</h3><div class="more" hidden><p id="wm">Try mine first. Tap two letters to swap them.</p></div></div><button type="button" class="open" aria-label="Three puzzles a day. Try one"></button><button type="button" class="shut" hidden>Close</button></article>
+</div></section></div></div>
+
+<footer><div class="view"><h2>Come say hi</h2><ul class="icons">
+<li><a href="mailto:yixian3699@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a></li>
+<li><a href="https://wa.me/6598127631" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a></li>
+<li><a href="https://linkedin.com/in/goh-yixian" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a></li>
+<li><a href="https://github.com/yixian3699-maker" aria-label="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a></li>
+</ul></div></footer>
+</div>
+
+<div class="detail" data-view="mrt" hidden><header class="hero"><div class="view"><a class="back" href="#projects">Back to projects</a><h1 tabindex="-1">What do train taps say about Singapore?</h1><p class="sub">I sorted 185 stations by who arrives and who leaves, using six months of LTA data.</p><button type="button" class="go down" id="toprd">Jump to the PRD</button> <button type="button" class="go" id="toplay">Play: guess the station</button> <a class="git" href="https://github.com/yixian3699-maker/sg-mrt-ridership-analytics">See it on GitHub</a></div></header><div class="view"><dl class="brief"><div><dt>Problem</dt><dd>LTA gives free off-peak morning rides in one area. If it wants to try another, planners need a fair way to compare them.</dd></div><div><dt>My decision</dt><dd>Rank whole areas every month with one public method. I dropped the idea of labelling single stations, because the ones near a cut-off kept switching.</dd></div><div><dt>Result</dt><dd>I tested it against the area LTA already chose. My method ranked it first overall, and in 4 of the 6 months.</dd></div><div><dt>What's next</dt><dd>Show it to one LTA planner and ask if this is how they'd choose.</dd></div></dl><section aria-labelledby="prd" class="prd">
+<div class="lead"><div><h2 id="prd" tabindex="-1">What I'd build</h2>
+<p>A monthly view that helps LTA planners shortlist the next area for off-peak travel incentives. It's my proposal, and nobody has adopted it.</p>
+<a class="git" href="https://github.com/yixian3699-maker/sg-mrt-ridership-analytics/blob/main/reports/prd.md">Read the full PRD</a></div>
+<div><h3>The area LTA already chose comes out on top</h3>
+<div class="bars" role="img" aria-label="Six-month average share of stations that are residential: LTA's scheme area 73 percent, Bukit Panjang LRT 69 percent, everywhere else 28 percent">
+<div>LTA's scheme area, <b>73%</b> residential stations<i style="width:73%"></i></div><div>Bukit Panjang LRT, <b>69%</b>. I'd look here next<i class="hi" style="width:69%"></i></div><div>Everywhere else, <b>28%</b><i style="width:28%"></i></div></div>
+<p class="src">Six-month average. It came first in 4 of 6 months, and my target is the top two every month.</p></div></div>
+<div class="calls">
+<div><h3>What I decided against</h3><p><s>A label on every station.</s> Stations near a cut-off flip from month to month, so planners would learn to ignore it.</p><p><s>A view of how busy interchanges are.</s> Planners already know that. It wouldn't change a decision.</p></div>
+<div><h3>When I'd stop</h3><p>If LTA already has a tool that does this, or if its own ranking disagrees for reasons public data can't show.</p></div>
+<div><h3>What it can't tell you</h3><p>How full the trains are. Six months also misses Chinese New Year and the year-end peak, and I picked the cut-offs by hand.</p></div>
+</div></section>
+
+<section aria-labelledby="s1"><h2 id="s1">Start with three stations</h2>
+<div class="pick" role="group" aria-label="Pick a station"><button type="button">Raffles Place</button><button type="button">Orchard</button><button type="button">Gardens by the Bay</button></div>
+<div class="stage"><div aria-live="polite"><h2 id="h"></h2><p id="p"></p></div><div id="c1"></div></div></section>
+
+<section aria-labelledby="s2"><h2 id="s2">Find your own station</h2>
+<div class="modes" role="group" aria-label="Map mode"><button type="button" id="mx" aria-pressed="true">Explore</button><button type="button" id="mg" aria-pressed="false">Guess the station</button></div>
+<div class="tools" id="tools"><input id="find" list="names" placeholder="Search for a station" aria-label="Search for a station" autocomplete="off"><datalist id="names"></datalist></div>
+<div class="map2"><div class="mapbox"><svg id="map" role="img" aria-label="Map of 185 MRT and LRT stations. Use the search box to pick one by name."></svg><button type="button" class="whole" id="whole" hidden>Whole map</button></div>
+<div class="side" id="panel"></div></div>
+<p class="src2">Map drawn by me, not to scale. Contains information from Passenger Volume by Train Stations (June to November 2026), accessed from 20 September to 21 December 2026 from LTA DataMall, which is made available under the terms of the <a href="https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html">Singapore Open Data Licence version 1.0</a>. Game facts: Wikipedia and my own analysis. Stevens appears twice because its two lines are recorded separately.</p></section>
+</div><section class="nextp" aria-label="Next project and contact"><div class="view"><a class="nx" href="#nebula"><span>Next project</span><b>Nebula X</b><small>Finding worn track from one second of vibration</small></a><div><h2>Come say hi</h2><ul class="icons">
+<li><a href="mailto:yixian3699@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a></li>
+<li><a href="https://wa.me/6598127631" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a></li>
+<li><a href="https://linkedin.com/in/goh-yixian" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a></li>
+<li><a href="https://github.com/yixian3699-maker" aria-label="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a></li>
+</ul></div></div></section></div>
+
+<div class="detail" data-view="nebula" hidden><header class="hero"><div class="view"><a class="back" href="#projects">Back to projects</a><h1 tabindex="-1">Finding worn track from one second of vibration</h1><p class="sub">A team hackathon project with four parts. I built the rail corrugation model.</p><a class="git" href="https://github.com/clarissatjx/gamora-x">See the team's code on GitHub</a></div></header><div class="view"><dl class="brief"><div><dt>Problem</dt><dd>Track slowly wears into small waves. Maintenance teams need to know which side is worn, and raw vibration data can't tell them that at a glance.</dd></div><div><dt>My decision</dt><dd>Score the model on every type of track equally. The most obvious score was misleading, as you can see below.</dd></div><div><dt>Result</dt><dd>It scored 0.89 out of 1 on recordings it had never seen. Our own estimate was lower, about 0.81.</dd></div><div><dt>What's next</dt><dd>Collect more Side I recordings. We had only 14, and it's the type the model finds hardest.</dd></div></dl></div><div class="view"><section class="trap" id="trap" aria-labelledby="traph">
+<h2 id="traph">How would you check 272 recordings?</h2>
+<p>Most are normal track. Some are worn. Pick a way to check them.</p>
+<div class="modes" role="group" aria-label="Pick a way to check them"><button type="button" aria-pressed="false">Call everything normal</button><button type="button" aria-pressed="false">Call everything worn</button><button type="button" aria-pressed="false">Use our model</button></div>
+<div class="trapbox"><div><div class="dots" role="img"></div><p class="src" id="trapkey"></p></div>
+<div class="got" aria-live="polite"></div></div></section></div><div class="view split">
+<div><figure><img loading="lazy" src="images/team.jpg" data-team width="1092" height="580" alt="The four-person hackathon team standing in front of the Nebula X Hackathon 2026 backdrop"><figcaption>The team at Nebula X, 2026.</figcaption></figure><figure class="appfig"><img loading="lazy" src="images/app.jpg" width="1018" height="346" alt="The app's result: Side I corrugation detected, with an explanation in plain English"><figcaption>The team's app, showing my model's answer for one sample recording: Side I corrugation detected, inspect before next service, confidence high.</figcaption></figure></div>
+<div class="facts"><div><h2>How sure am I?</h2><p>Our own estimate was about 0.81, so some of the 0.89 was probably luck. The test set was small, and each right or wrong call moved the score noticeably.</p></div>
+<div><h2>Made for people who don't read data</h2><p>The answer comes out as a sentence, how urgent it is and how confident the model is.</p></div></div></div>
+<section class="nextp" aria-label="Next project and contact"><div class="view"><a class="nx" href="#japbot"><span>Next project</span><b>JapBot</b><small>A Telegram bot that makes logging expenses feel like texting</small></a><div><h2>Come say hi</h2><ul class="icons">
+<li><a href="mailto:yixian3699@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a></li>
+<li><a href="https://wa.me/6598127631" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a></li>
+<li><a href="https://linkedin.com/in/goh-yixian" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a></li>
+<li><a href="https://github.com/yixian3699-maker" aria-label="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a></li>
+</ul></div></div></section></div>
+
+<div class="detail" data-view="japbot" hidden><header class="hero"><div class="view"><a class="back" href="#projects">Back to projects</a><h1 tabindex="-1">Logging expenses should feel like texting a friend</h1><p class="sub">A Telegram bot for spending in Japan.</p><a class="git" href="https://github.com/yixian3699-maker/JapBot">See it on GitHub</a></div></header><div class="view"><dl class="brief"><div><dt>Problem</dt><dd>A friend wanted to track her spending in Japan. Keeping a sheet by hand is a chore, and people give up.</dd></div><div><dt>My decision</dt><dd>Make it a chat. She already texts me what she buys, so logging an expense should feel the same.</dd></div><div><dt>Result</dt><dd>Two people use it: me and a friend. One message fills in the date, category, yen and Singapore dollars.</dd></div><div><dt>What's next</dt><dd>Use a live exchange rate. Today it uses one fixed rate.</dd></div></dl></div><div class="view"><section class="try" aria-labelledby="tryh">
+<h2 id="tryh">Tell Mr Specs what you bought</h2>
+<p>He's the bot's finance bear. Pick a category, then send an amount and what it was.</p>
+<div class="trybox">
+<div class="chat" id="chat">
+<div class="tgh"><span class="ava" aria-hidden="true">🐻</span><p><b>Mr Specs</b><span class="st">bot</span></p><span class="demo">Demo</span></div>
+<div class="log" role="log" aria-label="Chat with Mr Specs" tabindex="0"><p class="sys">Today</p></div>
+<div class="cmds" id="cmds" hidden><button type="button"><b>/expense</b> Add new expense</button><button type="button"><b>/undo</b> Undo the last entry</button><button type="button"><b>/today</b> Today's spending</button><button type="button"><b>/menu</b> Show the menu</button></div>
+<form><button type="button" class="mn" aria-expanded="false" aria-controls="cmds"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14"/></svg>Menu</button><input aria-label="Message Mr Specs" placeholder="1050 ramen" maxlength="40" autocomplete="off" enterkeyhint="send"><button class="sd" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.2 21.5 12 3 19.8l2.6-6.4L14 12 5.6 10.6z"/></svg></button></form>
+</div>
+<div class="book"><h3>What lands in the Google Sheet</h3>
+<table><thead><tr><th>date</th><th>category</th><th>amount</th><th>sgd</th><th>description</th></tr></thead><tbody></tbody></table>
+<p class="after" hidden>One tap and one message fill the whole row. That's the part people get tired of typing.</p>
+<p class="src">This is a demo that runs in your browser. The steps match the real bot, with its replies tidied up. Nothing you type is saved or sent.</p></div>
+</div></section>
+<div class="two notes"><div><h3>What I'd noticed</h3><p>I've done it and watched friends do it: you start a Google Sheet, then lose the motivation to fill it in. Typing every row by hand is too much friction.</p></div>
+<div><h3>Made for mistakes</h3><p>If you type something it can't read, it shows you the format. If you log the wrong thing, one command undoes it.</p></div></div></div>
+<section class="nextp" aria-label="Next project and contact"><div class="view"><a class="nx" href="#mrt"><span>Next project</span><b>Train Taps</b><small>What six months of train taps say about Singapore</small></a><div><h2>Come say hi</h2><ul class="icons">
+<li><a href="mailto:yixian3699@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a></li>
+<li><a href="https://wa.me/6598127631" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a></li>
+<li><a href="https://linkedin.com/in/goh-yixian" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a></li>
+<li><a href="https://github.com/yixian3699-maker" aria-label="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a></li>
+</ul></div></div></section></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
