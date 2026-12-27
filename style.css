@@ -117,7 +117,7 @@ html.hold *, html.hold *::before { animation-play-state: paused !important; }
 @media (min-width: 60rem) { .phone.tgcard { height: min(34rem, 100svh - 17rem); } }
 @media (max-width: 39.99rem) { .t:not(.big) .let { max-width: min(8.2rem, 15svh); margin: auto auto auto 0; } }
 @media (max-width: 24rem) { nav div { gap: 1rem; } }
-@media (max-width: 22rem) { nav div { gap: .7rem; } nav a { font-size: 1rem; } .book table { font-size: .75rem; } .book th, .book td { padding: 0 .2rem; } .book :is(th, td):last-child { min-width: 4.3rem; padding-left: .35rem; } }
+@media (max-width: 22rem) { .t:not(.big) .let { top: 5%; max-width: 5rem; gap: .25rem; } .let button { font-size: 1.25rem; } .t:not(.big) .let button { translate: none; } nav div { gap: .7rem; } nav a { font-size: 1rem; } .book table { font-size: .75rem; } .book th, .book td { padding: 0 .2rem; } .book :is(th, td):last-child { min-width: 4.3rem; padding-left: .35rem; } }
 @media (min-width: 60rem) {
   .view, nav div { padding-inline: 2.5rem; } .home { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4rem; align-items: center; padding-block: 4rem 2rem; } .me { width: auto; height: min(78svh, 46rem); max-width: 100%; justify-self: end; aspect-ratio: 4 / 5; } .facts3 { margin-top: 2rem; }
   .about { gap: 2rem; padding-block: 5rem 2.2rem; } .about > h2 { max-width: 21em; } .tiles { display: flex; min-height: 0; } .t { flex: 1 1 0; } .t h3 { max-width: 9em; } .cap { left: 1.3rem; bottom: 1.3rem; }
@@ -135,6 +135,22 @@ html.hold *, html.hold *::before { animation-play-state: paused !important; }
 }
 @media (min-width: 72rem) { .book th:first-child { min-width: 7.6rem; } .book th:nth-child(2) { min-width: 7rem; } .trybox { grid-template-columns: 24rem minmax(0, 1fr); gap: 5rem; } .book table { font-size: 1.0625rem; } .book th, .book td { padding: 0 .85rem; height: 2.7rem; } }
 @media (max-height: 47rem) and (min-width: 60rem) { .work { gap: 1rem; padding-block: 3.8rem 1rem; } .work > h2 { font-size: 2.4rem; } .slabs article { padding: 1.1rem 1.3rem; } .slabs .s-pm { min-height: min(20rem, 42svh); } .slabs .s-pm h3 { font-size: 3.6rem; } .txt { bottom: 13.2rem; } .txt h2 { font-size: 5.6rem; } .row > * { flex-basis: 13rem; } .clock { bottom: 12.5rem; } }
+/* Phones: one calmer type scale. 15 body, 14 and 13 secondary, about 20% smaller headlines. Keep this after the other size rules */
+@media (max-width: 39.99rem) {
+  body { font-size: .9375rem; } .tools input, .chat input { font-size: 1rem; }
+  .home h1 { font-size: clamp(2.4rem, 11.3vw, 2.9rem); } .line { font-size: 1.25rem; } .facts3 div { grid-template-columns: 3.5rem 1fr; padding-block: .8rem; } dd small { font-size: .875rem; margin-top: .15rem; } .icons svg { width: 1.4rem; height: 1.4rem; }
+  .txt h2 { font-size: clamp(2.5rem, 10.8vw, 2.9rem); } .txt > p { font-size: .9375rem; line-height: 1.5; } .meta { gap: .6rem; } .tagb, .clock { font-size: .8125rem; } .clock b { font-size: 1.6rem; } .shelf h3 { font-size: 1rem; } .row b { font-size: .875rem; } .phone { font-size: .875rem; }
+  .about > h2, .work > h2, .detail section > h2 { font-size: 1.6rem; line-height: 1.1; } .t h3 { font-size: 1.0625rem; } .t.big h3 { font-size: 1.9rem; } .more p { font-size: 1rem; line-height: 1.5; } footer h2 { font-size: 1.7rem; }
+  .when { font-size: .875rem; } .slabs h3, .detail .nextp h2 { font-size: 1.25rem; } .slabs .s-pm h3 { font-size: 1.75rem; } .slabs .s-next h3 { font-size: 1.2rem; }
+  .hero h1 { font-size: 2rem; line-height: 1.02; letter-spacing: -.035em; } .sub, .prd h2 + p { font-size: 1rem; } .back { padding: .7rem 0; } .stage h2, .side h3, .got h3 { font-size: 1.35rem; } .prd h3, .two h3, .facts h2, .book h3 { font-size: 1.2rem; } .trybox .book h3 { font-size: 1.0625rem; } .fig b { font-size: 1.6rem; }
+  .src, .src2, figcaption { font-size: .8125rem; } .chart text { font-size: 14px; } .whole { min-height: 2.75rem; } .nx b { font-size: 2.5rem; } .nx small { font-size: .9375rem; }
+  .tgh p span, .sys, .demo { font-size: .8125rem; } .chat .cats button { font-size: .9375rem; min-height: 2.75rem; } .chat .mn { height: 2.75rem; }
+}
+/* Home: the bird that straightens "messy". It lives on the line above "Now" */
+.facts3 { position: relative; } .ltr { display: inline-block; } .stage { position: absolute; inset: auto 0 100%; height: 8rem; overflow: hidden; pointer-events: none; } .home .facts3 { margin-top: 3.1rem; }
+.bird { position: absolute; left: 0; bottom: 0; width: 3.1rem; height: auto; overflow: visible; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.bird .o { stroke: var(--bark); stroke-width: 2.2; stroke-linejoin: round; } .bird .leg { fill: none; stroke: #F2B632; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; } .bird .leg.o { stroke: var(--bark); stroke-width: 8.6; }
+@media (max-width: 39.99rem) { .bird { width: 2.3rem; } .home .facts3 { margin-top: 2.3rem; } }
 @media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; } #hold { display: none; } }
 
 .oops { position: fixed; z-index: 20; inset: auto 0 0; padding: .8rem 1.25rem; background: var(--bark); color: #fff; font-weight: 600; } .oops button { margin-left: .8rem; border: 0; border-radius: .25rem; background: #fff; color: var(--bark); font-weight: 700; padding: .5rem 1rem; }

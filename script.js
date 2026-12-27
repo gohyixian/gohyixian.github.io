@@ -5,7 +5,7 @@ function basic() {
   const p = document.createElement('p'), b = document.createElement('button'); p.className = 'oops'; p.setAttribute('role', 'alert'); b.type = 'button'; b.textContent = 'Reload'; b.onclick = () => location.reload();
   p.append("The station data didn't load, so the interactive parts are off.", b); document.body.append(p);
 }
-fetch('data/stations.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(start, basic);
+fetch('data/stations.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(start).catch(basic);
 
 function start(DATA) {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -214,13 +214,56 @@ function loop(el, step) { // runs only while the element is on screen
 const ICON = { stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>', play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>' };
 const hold = $('#hold'), setHold = v => { held = v; hold.innerHTML = v ? ICON.play : ICON.stop; hold.ariaLabel = v ? 'Play movement' : 'Pause movement'; document.documentElement.classList.toggle('hold', v); loops2.forEach(l => l.wake()); };
 hold.onclick = () => setHold(!held); setHold(still);
-const fit = c => { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; };
+const fit = c => { const d = Math.min(2, devicePixelRatio), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; };
 
 
-// ---------- Changing words: never stops, and rests longest on the last one ----------
+// ---------- Changing words: they rest on "useful." while the bird is out, so only one thing moves at a time ----------
+let useful = true, birdOut = false;
 {
   const words = $$('#flip span'); let w = words.length - 1, left = 2.6;
-  loop($('#home'), dt => { left -= dt; if (left > 0) return; const n = (w + 1) % words.length; words.forEach((e, i) => e.className = i === n ? 'on' : i === w ? 'gone' : ''); w = n; left = n === words.length - 1 ? 5.5 : 2.8; });
+  loop($('#home'), dt => { if (birdOut) return; left -= dt; if (left > 0) return; const n = (w + 1) % words.length; words.forEach((e, i) => e.className = i === n ? 'on' : i === w ? 'gone' : ''); w = n; useful = n === words.length - 1; left = useful ? 5.5 : 2.8; });
+}
+
+// ---------- The bird from my bag: "messy" slumps, it hops along and headbutts the letters straight ----------
+{
+  const say = $('.line [aria-hidden]').firstChild, wrap = document.createElement('span'), facts = $('.facts3'), stage = document.createElement('span');
+  wrap.innerHTML = say.data.replace('messy', m => [...m].map(l => `<span class="ltr">${l}</span>`).join('')); say.replaceWith(wrap);
+  stage.className = 'stage'; stage.setAttribute('aria-hidden', true); facts.append(stage);
+  stage.innerHTML = `<svg class="bird" viewBox="0 0 64 64"><g class="turn"><path class="leg o"/><path class="leg"/><g class="bod"><path class="o" d="M13 17C13 8 17 4 22.500 4C29 4 32 9 32 16L33 27C40 27 46 30 50 32C54 32.500 57 31 60 28.500C61 42 52 52 37 52C23 52 15 45 15.500 34C15.600 31 14 26 13 17Z" fill="#fff"/><path d="M32 36C40 34 46 36 49 39C46 45 39 47 34 44C31 42 30 38 32 36Z" fill="#E9DFD0"/><path class="o" d="M13 14.500L4.500 18.500Q8 22.500 13.800 21Z" fill="#F2B632"/><path d="M12.600 21.500C19 25 27 25 33.200 21.500L42 20.500L39.500 25.500L43.500 30.500L34.200 28.500C28 33.500 19 33.500 13.600 29.500Z" fill="#2F7A78"/><ellipse class="ey" cx="19.500" cy="14" rx="1.900" ry="2.100" fill="#33241B"/></g></g></svg>`;
+  const L = [...wrap.querySelectorAll('.ltr')], b = stage.firstChild, turn = b.querySelector('.turn'), bod = b.querySelector('.bod'), legs = b.querySelectorAll('.leg'), ey = b.querySelector('.ey');
+  const SAG = [[-14, .1], [15, .15], [-17, .07], [12, .17], [-11, .12]];
+  let W = 50, K = .78, reach = 9, mids = [], x = 0, y = -99, v = 0, gone = 0, face = 1, to = 1, c = 0, cv = 0, low = 0, air = 0, stride = 0, blink = 2, scared = false;
+  const measure = () => { if (!b.clientWidth) return; const s = stage.getBoundingClientRect(), f = parseFloat(getComputedStyle(L[0]).fontSize), t = L[0].parentElement.parentElement.getBoundingClientRect(); W = b.clientWidth; K = W / 64; mids = L.map(l => l.offsetLeft + l.offsetWidth / 2 - facts.offsetLeft); reach = Math.max(7, s.bottom - (t.top + t.height / 2 + f * .42) - W * .94); };
+  const foot = (hip, p) => { p = (p % 1 + 1) % 1; const on = p < .5, u = on ? p * 2 : p * 2 - 1, e = u * u * (3 - 2 * u), fx = (on ? u - .5 : .5 - e) * 11 * stride + air * 2.5, up = (on ? 0 : Math.sin(u * Math.PI) * 5 * stride) + air * 1.5; return `M${hip} 48L${(hip + fx).toFixed(2)} ${(59.5 - up).toFixed(2)}h-5`; };
+  const draw = dt => { // the body sits on a soft spring, so starts, stops and landings all settle by themselves
+    for (let n = 0; n < 2; n++) { cv += ((low - c) * 420 - cv * 24) * dt / 2; c += cv * dt / 2; } face += (to - face) * (1 - Math.exp(-dt * 16)); stride += (Math.min(1, Math.abs(v) / (W * .7)) - stride) * (1 - Math.exp(-dt * 14)); blink -= dt; if (blink < -.12) blink = 1.6 + Math.random() * 2.4;
+    const p = gone / (K * 22), bob = Math.cos(p * Math.PI * 4) * .9 * stride; b.style.transform = `translate3d(${x.toFixed(2)}px,${(-y).toFixed(2)}px,0)`;
+    turn.setAttribute('transform', `translate(30 0) scale(${face.toFixed(3)} 1) translate(-30 0)`); bod.setAttribute('transform', `translate(0 ${(c + bob).toFixed(2)}) rotate(${(-stride * 3 - air * 4).toFixed(2)} 32 50) translate(32 52) scale(${(1 + c * .012).toFixed(3)} ${(1 - c * .018).toFixed(3)}) translate(-32 -52)`);
+    const d = foot(28, p) + foot(38, p + .5); legs.forEach(l => l.setAttribute('d', d)); ey.setAttribute('ry', blink < 0 ? .3 : 2.1);
+  };
+  const wait = function* (s) { while (s > 0 && !scared) s -= yield; }, ease = u => u * u * (3 - 2 * u);
+  const slump = () => L.forEach((l, i) => { l.style.transition = `transform .8s cubic-bezier(.45,0,.2,1) ${[.16, 0, .3, .08, .24][i]}s`; l.style.transform = `translateY(${SAG[i][1]}em) rotate(${SAG[i][0]}deg)`; });
+  const fix = l => { if (l.style.transform === 'none') return; const from = l.style.transform; l.style.transition = 'none'; l.style.transform = 'none'; l.animate([{ transform: from, easing: 'cubic-bezier(.2,.8,.4,1)' }, { transform: 'translateY(-.15em)', offset: .3, easing: 'ease-in-out' }, { transform: 'translateY(.025em)', offset: .7, easing: 'ease-in-out' }, { transform: 'none' }], 560); };
+  function* rise(goal, s) { const from = y; for (let u = 0; u < 1;) { u = Math.min(1, u + (yield) / s); y = from + (goal - from) * ease(u); } }
+  function* walk(goal, top) { to = goal < x ? 1 : -1; for (;;) { const dt = yield, d = Math.abs(goal - x), want = Math.min(top, Math.sqrt(d * top * 5)); v += Math.sign(want - v) * Math.min(Math.abs(want - v), top * 5 * dt); const m = Math.min(d, v * dt); x += Math.sign(goal - x) * m; gone += m; if (d < .6 || scared && top < W * 3) break; } v = 0; }
+  function* hop(goal, h, s, hit) { const from = x; let done = false; for (let u = 0; u < 1;) { u = Math.min(1, u + (yield) / s); y = h * 4 * u * (1 - u); x = from + (goal - from) * u; air = Math.sin(u * Math.PI); if (u >= .5 && !done) { done = true; hit?.(); } } y = air = 0; cv += 62; }
+  function* crouch(s) { low = 6; yield* wait(s); low = 0; }
+  const headX = i => mids[i] - W * .35, between = i => i < 0 ? headX(0) - W * .22 : i > 3 ? headX(4) + W * .3 : (headX(i) + headX(i + 1)) / 2;
+  const show = function* () {
+    for (let first = true; ; first = false) {
+      if (!first) { for (let t = 24; t > 0;) t -= yield; while (!useful) yield; } birdOut = true; let t = first ? 1.2 : 1.6; while (t > 0) t -= yield;
+      scared = false; measure(); slump(); yield* wait(1.35); x = between(4) + W * 1.5; to = face = 1; y = -W * 1.1;
+      yield* rise(-W * .56, .55); yield* wait(.75); yield* rise(0, .4); yield* wait(.15); // looks over the line before climbing up
+      if (!scared) yield* walk(between(4), W * 1.5); if (!scared) yield* crouch(.16);
+      for (let i = 4; i >= 0 && !scared; i--) { yield* hop(between(i - 1), reach, .5, () => fix(L[i])); yield* wait(.09); }
+      if (scared) { low = 0; yield* hop(x, W * .4, .4); L.forEach(fix); scared = false; yield* walk(facts.offsetWidth - W * 1.1, W * 6); }
+      else { yield* wait(.3); to = -1; yield* wait(.55); yield* crouch(.12); if (!scared) yield* hop(x, W * .16, .3); yield* wait(.8); }
+      yield* rise(-W * 1.1, .45); birdOut = false; scared = false;
+    }
+  }(); show.next();
+  b.onclick = () => { if (y > -5) scared = true; };
+  if (still) { const rest = () => { measure(); x = facts.offsetWidth - W * 1.1; y = 0; draw(0); }; rest(); new ResizeObserver(rest).observe(facts); }
+  else { loop($('#home'), dt => { show.next(dt); draw(dt); }); new ResizeObserver(measure).observe(facts); draw(0); }
 }
 
 // ---------- Lost arrows: wherever you point, everyone turns that way ----------
@@ -254,9 +297,9 @@ const fit = c => { const r = c.getBoundingClientRect(), d = Math.min(2, devicePi
     if (y * h > h + 20) { x = .5; y = .25; vy = .52; vx = Math.random() < .5 ? .3 : -.3; if (hits) msg.textContent = `Out! You got ${hits}. Best: ${best}`; hits = 0; }
     squash = Math.max(0, squash - dt * 5);
     g.strokeStyle = 'rgb(255 253 249 / .4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, h * .44); g.lineTo(w, h * .44); g.moveTo(w / 2, h * .44); g.lineTo(w / 2, floor + 6); g.stroke(); g.fillStyle = '#F0946A'; g.fillRect(0, 0, w, 6 + squash * 3);
-    g.fillStyle = '#FFFDF9'; g.beginPath(); g.roundRect(r * w - half, floor, half * 2, 9, 5); g.fill(); g.fillStyle = '#33241B'; g.beginPath(); g.ellipse(x * w, y * h, R * (1 + squash * .35), R * (1 - squash * .25), 0, 0, 7); g.fill();
+    g.fillStyle = '#FFFDF9'; g.beginPath(); g.roundRect ? g.roundRect(r * w - half, floor, half * 2, 9, 5) : g.rect(r * w - half, floor, half * 2, 9); g.fill(); g.fillStyle = '#33241B'; g.beginPath(); g.ellipse(x * w, y * h, R * (1 + squash * .35), R * (1 - squash * .25), 0, 0, 7); g.fill();
   };
-  const l = loop(box, step), take = v => { r = Math.max(.08, Math.min(.92, v)); mine = clock; }; if (still) step(0);
+  const l = loop(box, step), take = v => { r = Math.max(.08, Math.min(.92, v)); mine = clock; }; new ResizeObserver(() => held && step(0)).observe(box);
   box.onpointermove = e => { if (!box.classList.contains('big')) return; const b = box.getBoundingClientRect(); take((e.clientX - b.left) / b.width); };
   box.onkeydown = e => { if (!box.classList.contains('big')) return; const d = { ArrowLeft: -.13, ArrowRight: .13 }[e.key]; if (d) { e.preventDefault(); take(r + d); } };
 }
@@ -303,7 +346,7 @@ $('#thumbmap').innerHTML = netSVG;
     for (const s of S) { const i = s.in[a] + (s.in[a + 1] - s.in[a]) * f, o = s.out[a] + (s.out[a + 1] - s.out[a]) * f, n = o - i, R = 2.4 + Math.sqrt(Math.abs(n) / top) * 34; g.fillStyle = n > 0 ? 'rgb(255 255 255 / .92)' : 'rgb(20 20 20 / .8)'; g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); g.arc(s.x, s.y, R, 0, 7); g.fill(); g.stroke(); }
     g.restore(); const hh = 5 + a; if (hh !== lastH) { lastH = hh; $('#hr').textContent = hh === 12 ? 'noon' : hh > 12 ? hh - 12 + 'pm' : hh + 'am'; }
   };
-  loop(c, step); if (still) step(0); new ResizeObserver(() => step(0)).observe(c);
+  loop($('#projects'), step); if (still) step(0); new ResizeObserver(() => step(0)).observe(c);
 }
 
 // ---------- JapBot demo: the same steps and checks as the bot's index.js, with tidied replies ----------
@@ -372,6 +415,7 @@ function travel(y, instant) {
   const from = scrollY; if (Math.abs(y - from) < 2) return; if (instant || still) return scrollTo({ top: y, behavior: 'instant' });
   cancelAnimationFrame(drag); drag = 0; sum = 0; moving = true; $('.tiles').classList.remove('live'); root.classList.add('moving'); const p = panels.find(p => Math.abs(p.offsetTop - y) < 4), down = y > from; p?.classList.add('wait'); let hit = false; const t0 = performance.now();
   (function tick(t) {
+    if (now !== 'main') { moving = false; p?.classList.remove('wait'); return root.classList.remove('moving'); } // a project was opened on the way
     const u = Math.min(1, Math.max(0, (t - t0) / 1050)); scrollTo({ top: from + (y - from) * glide(u), behavior: 'instant' });
     if (u > .5 && !hit) { hit = true; p?.classList.remove('wait'); p?.animate([{ transform: 'none' }, { transform: `scaleY(${down ? 1.015 : 1.01})`, offset: .3 }, { transform: 'scaleY(.998)', offset: .62 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }
     if (u < 1) return requestAnimationFrame(tick); moving = false; landed = performance.now(); root.classList.remove('moving'); spy();
@@ -381,7 +425,7 @@ let quiet = -1e4, lastD = 0, armed = true, sum = 0, landed = -1e4, base = 0, dra
 const GIVE = 190; // how hard you push before the screen lets go. One notch of a mouse wheel is about 100
 const next = d => { const y = scrollY, l = stops(), to = d > 0 ? l.find(s => s > y + 4) : l.findLast(s => s < y - 4); if (to !== undefined) travel(to); };
 function strain() { // the page leans the way you push, then pulls back if you stop
-  if (moving) { drag = 0; return; }
+  if (now !== 'main') root.classList.remove('moving'); if (moving || now !== 'main') { drag = 0; return; }
   if (performance.now() - quiet > 230) sum = 0;
   const goal = base + Math.sign(sum) * innerHeight * .13 * (1 - Math.exp(-Math.abs(sum) / 170)), y = scrollY + (goal - scrollY) * (sum ? .16 : .13);
   if (!sum && Math.abs(goal - scrollY) < 1.5) { scrollTo({ top: base, behavior: 'instant' }); drag = 0; root.classList.remove('moving'); return; }
