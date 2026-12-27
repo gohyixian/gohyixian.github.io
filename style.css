@@ -146,8 +146,8 @@ html.hold *, html.hold *::before { animation-play-state: paused !important; }
   .src, .src2, figcaption { font-size: .8125rem; } .chart text { font-size: 14px; } .whole { min-height: 2.75rem; } .nx b { font-size: 2.5rem; } .nx small { font-size: .9375rem; }
   .tgh p span, .sys, .demo { font-size: .8125rem; } .chat .cats button { font-size: .9375rem; min-height: 2.75rem; } .chat .mn { height: 2.75rem; }
 }
-/* Home: the bird that straightens "messy". It lives on the line above "Now" */
-.facts3 { position: relative; } .ltr { display: inline-block; } .stage { position: absolute; inset: auto 0 100%; height: 8rem; overflow: hidden; pointer-events: none; } .home .facts3 { margin-top: 3.1rem; }
+/* Home: the bird that straightens "messy". It lives on the line above "Now", and turns up elsewhere */
+.facts3, .hero, .shelf h3, .slabs, footer .view { position: relative; } .ltr { display: inline-block; } .stage { position: absolute; inset: auto 0 100%; height: 8rem; overflow: hidden; pointer-events: none; } .home .facts3 { margin-top: 3.1rem; } .stage.low { bottom: 0; } .says { position: absolute; bottom: 2.1rem; padding: .4rem .7rem; border-radius: .8rem .8rem .15rem; background: #2B5278; color: #fff; font-size: .875rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transform-origin: 100% 100%; } .stage.gap { bottom: -.6rem; } .hero .stage { z-index: 1; } footer .stage.low { bottom: -2rem; }
 .bird { position: absolute; left: 0; bottom: 0; width: 3.1rem; height: auto; overflow: visible; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; will-change: transform; }
 .bird .o { stroke: var(--bark); stroke-width: 2.2; stroke-linejoin: round; } .bird .leg { fill: none; stroke: #F2B632; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; } .bird .leg.o { stroke: var(--bark); stroke-width: 8.6; }
 @media (max-width: 39.99rem) { .bird { width: 2.3rem; } .home .facts3 { margin-top: 2.3rem; } }

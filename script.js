@@ -224,48 +224,6 @@ let useful = true, birdOut = false;
   loop($('#home'), dt => { if (birdOut) return; left -= dt; if (left > 0) return; const n = (w + 1) % words.length; words.forEach((e, i) => e.className = i === n ? 'on' : i === w ? 'gone' : ''); w = n; useful = n === words.length - 1; left = useful ? 5.5 : 2.8; });
 }
 
-// ---------- The bird from my bag: "messy" slumps, it hops along and headbutts the letters straight ----------
-{
-  const say = $('.line [aria-hidden]').firstChild, wrap = document.createElement('span'), facts = $('.facts3'), stage = document.createElement('span');
-  wrap.innerHTML = say.data.replace('messy', m => [...m].map(l => `<span class="ltr">${l}</span>`).join('')); say.replaceWith(wrap);
-  stage.className = 'stage'; stage.setAttribute('aria-hidden', true); facts.append(stage);
-  stage.innerHTML = `<svg class="bird" viewBox="0 0 64 64"><g class="turn"><path class="leg o"/><path class="leg"/><g class="bod"><path class="o" d="M13 17C13 8 17 4 22.500 4C29 4 32 9 32 16L33 27C40 27 46 30 50 32C54 32.500 57 31 60 28.500C61 42 52 52 37 52C23 52 15 45 15.500 34C15.600 31 14 26 13 17Z" fill="#fff"/><path d="M32 36C40 34 46 36 49 39C46 45 39 47 34 44C31 42 30 38 32 36Z" fill="#E9DFD0"/><path class="o" d="M13 14.500L4.500 18.500Q8 22.500 13.800 21Z" fill="#F2B632"/><path d="M12.600 21.500C19 25 27 25 33.200 21.500L42 20.500L39.500 25.500L43.500 30.500L34.200 28.500C28 33.500 19 33.500 13.600 29.500Z" fill="#2F7A78"/><ellipse class="ey" cx="19.500" cy="14" rx="1.900" ry="2.100" fill="#33241B"/></g></g></svg>`;
-  const L = [...wrap.querySelectorAll('.ltr')], b = stage.firstChild, turn = b.querySelector('.turn'), bod = b.querySelector('.bod'), legs = b.querySelectorAll('.leg'), ey = b.querySelector('.ey');
-  const SAG = [[-14, .1], [15, .15], [-17, .07], [12, .17], [-11, .12]];
-  let W = 50, K = .78, reach = 9, mids = [], x = 0, y = -99, v = 0, gone = 0, face = 1, to = 1, c = 0, cv = 0, low = 0, air = 0, stride = 0, blink = 2, scared = false;
-  const measure = () => { if (!b.clientWidth) return; const s = stage.getBoundingClientRect(), f = parseFloat(getComputedStyle(L[0]).fontSize), t = L[0].parentElement.parentElement.getBoundingClientRect(); W = b.clientWidth; K = W / 64; mids = L.map(l => l.offsetLeft + l.offsetWidth / 2 - facts.offsetLeft); reach = Math.max(7, s.bottom - (t.top + t.height / 2 + f * .42) - W * .94); };
-  const foot = (hip, p) => { p = (p % 1 + 1) % 1; const on = p < .5, u = on ? p * 2 : p * 2 - 1, e = u * u * (3 - 2 * u), fx = (on ? u - .5 : .5 - e) * 11 * stride + air * 2.5, up = (on ? 0 : Math.sin(u * Math.PI) * 5 * stride) + air * 1.5; return `M${hip} 48L${(hip + fx).toFixed(2)} ${(59.5 - up).toFixed(2)}h-5`; };
-  const draw = dt => { // the body sits on a soft spring, so starts, stops and landings all settle by themselves
-    for (let n = 0; n < 2; n++) { cv += ((low - c) * 420 - cv * 24) * dt / 2; c += cv * dt / 2; } face += (to - face) * (1 - Math.exp(-dt * 16)); stride += (Math.min(1, Math.abs(v) / (W * .7)) - stride) * (1 - Math.exp(-dt * 14)); blink -= dt; if (blink < -.12) blink = 1.6 + Math.random() * 2.4;
-    const p = gone / (K * 22), bob = Math.cos(p * Math.PI * 4) * .9 * stride; b.style.transform = `translate3d(${x.toFixed(2)}px,${(-y).toFixed(2)}px,0)`;
-    turn.setAttribute('transform', `translate(30 0) scale(${face.toFixed(3)} 1) translate(-30 0)`); bod.setAttribute('transform', `translate(0 ${(c + bob).toFixed(2)}) rotate(${(-stride * 3 - air * 4).toFixed(2)} 32 50) translate(32 52) scale(${(1 + c * .012).toFixed(3)} ${(1 - c * .018).toFixed(3)}) translate(-32 -52)`);
-    const d = foot(28, p) + foot(38, p + .5); legs.forEach(l => l.setAttribute('d', d)); ey.setAttribute('ry', blink < 0 ? .3 : 2.1);
-  };
-  const wait = function* (s) { while (s > 0 && !scared) s -= yield; }, ease = u => u * u * (3 - 2 * u);
-  const slump = () => L.forEach((l, i) => { l.style.transition = `transform .8s cubic-bezier(.45,0,.2,1) ${[.16, 0, .3, .08, .24][i]}s`; l.style.transform = `translateY(${SAG[i][1]}em) rotate(${SAG[i][0]}deg)`; });
-  const fix = l => { if (l.style.transform === 'none') return; const from = l.style.transform; l.style.transition = 'none'; l.style.transform = 'none'; l.animate([{ transform: from, easing: 'cubic-bezier(.2,.8,.4,1)' }, { transform: 'translateY(-.15em)', offset: .3, easing: 'ease-in-out' }, { transform: 'translateY(.025em)', offset: .7, easing: 'ease-in-out' }, { transform: 'none' }], 560); };
-  function* rise(goal, s) { const from = y; for (let u = 0; u < 1;) { u = Math.min(1, u + (yield) / s); y = from + (goal - from) * ease(u); } }
-  function* walk(goal, top) { to = goal < x ? 1 : -1; for (;;) { const dt = yield, d = Math.abs(goal - x), want = Math.min(top, Math.sqrt(d * top * 5)); v += Math.sign(want - v) * Math.min(Math.abs(want - v), top * 5 * dt); const m = Math.min(d, v * dt); x += Math.sign(goal - x) * m; gone += m; if (d < .6 || scared && top < W * 3) break; } v = 0; }
-  function* hop(goal, h, s, hit) { const from = x; let done = false; for (let u = 0; u < 1;) { u = Math.min(1, u + (yield) / s); y = h * 4 * u * (1 - u); x = from + (goal - from) * u; air = Math.sin(u * Math.PI); if (u >= .5 && !done) { done = true; hit?.(); } } y = air = 0; cv += 62; }
-  function* crouch(s) { low = 6; yield* wait(s); low = 0; }
-  const headX = i => mids[i] - W * .35, between = i => i < 0 ? headX(0) - W * .22 : i > 3 ? headX(4) + W * .3 : (headX(i) + headX(i + 1)) / 2;
-  const show = function* () {
-    for (let first = true; ; first = false) {
-      if (!first) { for (let t = 24; t > 0;) t -= yield; while (!useful) yield; } birdOut = true; let t = first ? 1.2 : 1.6; while (t > 0) t -= yield;
-      scared = false; measure(); slump(); yield* wait(1.35); x = between(4) + W * 1.5; to = face = 1; y = -W * 1.1;
-      yield* rise(-W * .56, .55); yield* wait(.75); yield* rise(0, .4); yield* wait(.15); // looks over the line before climbing up
-      if (!scared) yield* walk(between(4), W * 1.5); if (!scared) yield* crouch(.16);
-      for (let i = 4; i >= 0 && !scared; i--) { yield* hop(between(i - 1), reach, .5, () => fix(L[i])); yield* wait(.09); }
-      if (scared) { low = 0; yield* hop(x, W * .4, .4); L.forEach(fix); scared = false; yield* walk(facts.offsetWidth - W * 1.1, W * 6); }
-      else { yield* wait(.3); to = -1; yield* wait(.55); yield* crouch(.12); if (!scared) yield* hop(x, W * .16, .3); yield* wait(.8); }
-      yield* rise(-W * 1.1, .45); birdOut = false; scared = false;
-    }
-  }(); show.next();
-  b.onclick = () => { if (y > -5) scared = true; };
-  if (still) { const rest = () => { measure(); x = facts.offsetWidth - W * 1.1; y = 0; draw(0); }; rest(); new ResizeObserver(rest).observe(facts); }
-  else { loop($('#home'), dt => { show.next(dt); draw(dt); }); new ResizeObserver(measure).observe(facts); draw(0); }
-}
-
 // ---------- Lost arrows: wherever you point, everyone turns that way ----------
 {
   const k = $('#knot'), c = k.querySelector('canvas'); let dots = [], size = '', aim = null, now2 = 0, ping = 0;
@@ -460,5 +418,78 @@ function go() {
 addEventListener('click', () => { if (now === 'main') left = scrollY; }, true);
 $('#toplay').onclick = () => { mode(true); scrollTo({ top: $('.map2').getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); panel.querySelector('h3').focus({ preventScroll: true }); };
 $('#toprd').onclick = () => { const h = $('#prd'); scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); h.focus({ preventScroll: true }); };
+// ---------- The bird from my bag. birdOn() puts one on an edge of the page and plays its script ----------
+const smooth = u => u * u * (3 - 2 * u), clip = (n, a, b) => Math.max(a, Math.min(b, n));
+function birdOn(host, plot, { watch = host, place = '', first } = {}) {
+  const stage = document.createElement('span'); stage.className = 'stage ' + place; stage.setAttribute('aria-hidden', true); host.prepend(stage);
+  stage.innerHTML = `<svg class="bird" viewBox="0 0 64 64"><g class="turn"><path class="leg o"/><path class="leg"/><g class="bod"><path class="o" d="M13 17C13 8 17 4 22.500 4C29 4 32 9 32 16L33 27C40 27 46 30 50 32C54 32.500 57 31 60 28.500C61 42 52 52 37 52C23 52 15 45 15.500 34C15.600 31 14 26 13 17Z" fill="#fff"/><path d="M32 36C40 34 46 36 49 39C46 45 39 47 34 44C31 42 30 38 32 36Z" fill="#E9DFD0"/><path class="o" d="M13 14.500L4.500 18.500Q8 22.500 13.800 21Z" fill="#F2B632"/><path d="M12.600 21.500C19 25 27 25 33.200 21.500L42 20.500L39.500 25.500L43.500 30.500L34.200 28.500C28 33.500 19 33.500 13.600 29.500Z" fill="#2F7A78"/><ellipse class="ey" cx="19.500" cy="14" rx="1.900" ry="2.100" fill="#33241B"/></g></g></svg>`;
+  const b = stage.firstChild, turn = b.querySelector('.turn'), bod = b.querySelector('.bod'), legs = b.querySelectorAll('.leg'), ey = b.querySelector('.ey');
+  const s = { stage, W: 50, room: 300, x: 0, y: -99, to: 1, face: 1, low: 0, shake: 0, shut: false, scared: false }; let v = 0, gone = 0, c = 0, cv = 0, air = 0, stride = 0, blink = 2;
+  s.measure = () => { if (!b.clientWidth) return; s.W = b.clientWidth; s.room = stage.clientWidth; first?.(s); };
+  const foot = (hip, p) => { p = (p % 1 + 1) % 1; const on = p < .5, u = on ? p * 2 : p * 2 - 1, fx = (on ? u - .5 : .5 - smooth(u)) * 11 * stride + air * 2.5, up = (on ? 0 : Math.sin(u * Math.PI) * 5 * stride) + air * 1.5; return `M${hip} 48L${(hip + fx).toFixed(2)} ${(59.5 - up).toFixed(2)}h-5`; };
+  s.draw = dt => { // the body sits on a soft spring, so starts, stops and landings all settle by themselves
+    for (let n = 0; n < 2; n++) { cv += ((s.low - c) * 420 - cv * 24) * dt / 2; c += cv * dt / 2; } s.face += (s.to - s.face) * (1 - Math.exp(-dt * 16)); stride += (Math.min(1, Math.abs(v) / (s.W * .7)) - stride) * (1 - Math.exp(-dt * 14)); blink -= dt; if (blink < -.12) blink = 1.6 + Math.random() * 2.4;
+    const p = gone / (s.W / 64 * 22), bob = Math.cos(p * Math.PI * 4) * .9 * stride; b.style.transform = `translate3d(${(s.x + Math.sin(performance.now() / 11) * s.shake).toFixed(2)}px,${(-s.y).toFixed(2)}px,0)`;
+    turn.setAttribute('transform', `translate(30 0) scale(${s.face.toFixed(3)} 1) translate(-30 0)`); bod.setAttribute('transform', `translate(0 ${(c + bob).toFixed(2)}) rotate(${(-stride * 3 - air * 4).toFixed(2)} 32 50) translate(32 52) scale(${(1 + c * .012).toFixed(3)} ${(1 - c * .018).toFixed(3)}) translate(-32 -52)`);
+    const d = foot(28, p) + foot(38, p + .5); legs.forEach(l => l.setAttribute('d', d)); ey.setAttribute('ry', s.shut || blink < 0 ? .3 : 2.1);
+  };
+  s.rest = function* (t) { while (t > 0) t -= yield; }; s.wait = function* (t) { while (t > 0 && !s.scared) t -= yield; }; // rest can't be interrupted by a tap
+  s.rise = function* (goal, t) { const from = s.y; for (let u = 0; u < 1;) { u = Math.min(1, u + (yield) / t); s.y = from + (goal - from) * smooth(u); } };
+  s.walk = function* (goal, top) { s.to = goal < s.x ? 1 : -1; for (;;) { const dt = yield, d = Math.abs(goal - s.x), want = Math.min(top, Math.sqrt(d * top * 5)); v += Math.sign(want - v) * Math.min(Math.abs(want - v), top * 5 * dt); const m = Math.min(d, v * dt); s.x += Math.sign(goal - s.x) * m; gone += m; if (d < .6 || s.scared && top < s.W * 3) break; } v = 0; };
+  s.hop = function* (goal, h, t, hit) { const from = s.x; let done = false; for (let u = 0; u < 1;) { u = Math.min(1, u + (yield) / t); s.y = h * 4 * u * (1 - u); s.x = from + (goal - from) * u; air = Math.sin(u * Math.PI); if (u >= .5 && !done) { done = true; hit?.(); } } s.y = air = 0; cv += 62; };
+  s.crouch = function* (t) { s.low = 6; yield* s.wait(t); s.low = 0; };
+  b.onclick = () => { if (s.y > -s.W * .7) s.scared = true; }; new ResizeObserver(() => { s.measure(); if (still) { s.y = 0; s.x = s.room - s.W * 1.1; s.draw(0); } }).observe(host);
+  if (still) return; const show = plot(s); show.next(); let over = false;
+  loop(watch, dt => { if (over) return; over = show.next(dt).done; if (over) return stage.remove(); s.draw(dt); }); s.draw(0);
+}
+
+{ // Home: "messy" slumps, it hops along and headbutts the letters straight
+  const say = $('.line [aria-hidden]').firstChild, wrap = document.createElement('span'), facts = $('.facts3');
+  wrap.innerHTML = say.data.replace('messy', m => [...m].map(l => `<span class="ltr">${l}</span>`).join('')); say.replaceWith(wrap);
+  const L = [...wrap.querySelectorAll('.ltr')], SAG = [[-14, .1], [15, .15], [-17, .07], [12, .17], [-11, .12]]; let reach = 9, mids = L.map(() => 0);
+  const slump = () => L.forEach((l, i) => { l.style.transition = `transform .8s cubic-bezier(.45,0,.2,1) ${[.16, 0, .3, .08, .24][i]}s`; l.style.transform = `translateY(${SAG[i][1]}em) rotate(${SAG[i][0]}deg)`; });
+  const fix = l => { if (l.style.transform === 'none') return; const from = l.style.transform; l.style.transition = 'none'; l.style.transform = 'none'; l.animate([{ transform: from, easing: 'cubic-bezier(.2,.8,.4,1)' }, { transform: 'translateY(-.15em)', offset: .3, easing: 'ease-in-out' }, { transform: 'translateY(.025em)', offset: .7, easing: 'ease-in-out' }, { transform: 'none' }], 560); };
+  birdOn(facts, function* (s) {
+    const head = i => mids[i] - s.W * .35, between = i => i < 0 ? head(0) - s.W * .22 : i > 3 ? head(4) + s.W * .3 : (head(i) + head(i + 1)) / 2;
+    for (let first = true; ; first = false) {
+      if (!first) { yield* s.rest(24); while (!useful) yield; } birdOut = true; yield* s.rest(first ? 1.2 : 1.6);
+      s.scared = false; s.measure(); slump(); yield* s.wait(1.35); s.x = between(4) + s.W * 1.5; s.to = s.face = 1; s.y = -s.W * 1.1;
+      yield* s.rise(-s.W * .56, .55); yield* s.wait(.75); yield* s.rise(0, .4); yield* s.wait(.15); // looks over the line before climbing up
+      if (!s.scared) yield* s.walk(between(4), s.W * 1.5); if (!s.scared) yield* s.crouch(.16);
+      for (let i = 4; i >= 0 && !s.scared; i--) { yield* s.hop(between(i - 1), reach, .5, () => fix(L[i])); yield* s.wait(.09); }
+      if (s.scared) { s.low = 0; yield* s.hop(s.x, s.W * .4, .4); L.forEach(fix); s.scared = false; yield* s.walk(s.room - s.W * 1.1, s.W * 6); }
+      else { yield* s.wait(.3); s.to = -1; yield* s.wait(.55); yield* s.crouch(.12); if (!s.scared) yield* s.hop(s.x, s.W * .16, .3); yield* s.wait(.8); }
+      yield* s.rise(-s.W * 1.1, .45); birdOut = false; s.scared = false;
+    }
+  }, { watch: $('#home'), first: s => { const r = s.stage.getBoundingClientRect(), f = parseFloat(getComputedStyle(L[0]).fontSize), t = L[0].parentElement.parentElement.getBoundingClientRect(); mids = L.map(l => l.offsetLeft + l.offsetWidth / 2 - facts.offsetLeft); reach = Math.max(7, r.bottom - (t.top + t.height / 2 + f * .42) - s.W * .94); } });
+}
+
+{ // Everywhere else it turns up once per visit, after you have settled, and always on empty space
+  const settled = function* (ok) { for (let t = 0; t < 2.2;) { const dt = yield; t = !moving && ok() ? t + dt : 0; } }, off = s => s.rise(-s.W * 1.1, .35);
+  const start = (s, at) => { s.measure(); s.x = at; s.y = -s.W * 1.1; s.to = s.face = 1; s.scared = false; };
+  const peek = (ok, at) => function* (s) { yield* settled(ok); start(s, at(s)); yield* s.rise(-s.W * .5, .5); yield* s.wait(.7); s.to = -1; yield* s.wait(.9); s.to = 1; yield* s.wait(.6); yield* off(s); }; // looks both ways, thinks better of it
+  const hops = (ok, at) => function* (s) { yield* settled(ok); start(s, at(s)); yield* s.rise(0, .45); yield* s.wait(.4); for (let i = 0; i < 3 && !s.scared; i++) { yield* s.crouch(.1); yield* s.hop(s.x - s.W * .8, s.W * .32, .42); } yield* s.wait(.5); s.to = -1; yield* s.wait(.7); yield* off(s); };
+  const rattle = ok => function* (s) { // Nebula X, "one second of vibration": it is already standing there, and then it vibrates for one second
+    start(s, right(s)); s.y = 0; yield* settled(() => { s.x = right(s); return ok(); }); for (let t = 0; t < 1;) { t += yield; s.shake = Math.sin(Math.min(1, t) * Math.PI) * 2.6; s.low = 3 * Math.sin(Math.min(1, t) * Math.PI); }
+    s.shake = s.low = 0; yield* s.wait(.7); s.to = -1; yield* s.wait(.6); s.to = 1; yield* s.wait(.6); yield* s.walk(s.room + s.W * .3, s.W * 5); // looks around, decides to leave
+  };
+  const order = ok => function* (s) { // JapBot: it strolls in, texts its lunch and strolls out
+    yield* settled(ok); start(s, s.room + s.W * .2); s.y = 0; yield* s.walk(right(s), s.W * 1.8); yield* s.wait(.35);
+    if (!s.scared) { const m = document.createElement('span'); m.className = 'says'; m.textContent = '1050 ramen'; s.stage.append(m); m.style.right = s.room - s.x + s.W * .12 + 'px'; m.animate([{ scale: 0 }, { scale: 1.06, offset: .7 }, { scale: 1 }], { duration: 260, easing: 'ease-out' }); yield* s.wait(2.2); m.remove(); }
+    yield* s.walk(s.room + s.W * .3, s.W * (s.scared ? 6 : 1.8));
+  };
+  const run = ok => function* (s) { yield* settled(ok); start(s, s.room + s.W * .2); s.y = 0; yield* s.walk(-s.W * 1.3, clip(s.room / 2.6, s.W * 4, s.W * 8)); };
+  const top = v => () => now === v && scrollY < 90, hero = v => view(v).querySelector('.hero'), right = s => s.room - s.W * 1.7, on = t => () => now === 'main' && here() === t;
+  if (!still) {
+    birdOn($('.shelf h3'), peek(on('projects'), s => { const c = $('.row > :last-child'); return c.offsetLeft + c.offsetWidth - s.W * 1.3; }), { place: 'gap' }); birdOn($('.slabs'), hops(on('jobs'), right));
+    birdOn(hero('mrt'), run(top('mrt')), { place: 'low' }); birdOn(hero('nebula'), rattle(top('nebula')), { place: 'low' }); birdOn(hero('japbot'), order(top('japbot')), { place: 'low' });
+  }
+  birdOn($('footer .view'), function* (s) { // the end: it fell asleep waiting for you, wakes up, and stays
+    start(s, right(s)); s.y = 0; s.low = 7; s.shut = true; for (let t = 0; t < 1.5 && !s.scared;) { s.x = right(s); t += yield; }
+    s.shut = false; yield* s.wait(.35); s.low = 0; s.scared = false; yield* s.wait(.3); yield* s.crouch(.1); yield* s.hop(s.x, s.W * .3, .4);
+    for (; ;) { s.scared = false; yield* s.wait(3 + Math.random() * 3); if (s.scared) yield* s.hop(s.x, s.W * .5, .45); else { s.to = -s.to; yield* s.wait(1.2); s.to = 1; } s.x = right(s); }
+  }, { place: 'low' });
+}
+
 addEventListener('hashchange', go); swap(route());
 }
