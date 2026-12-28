@@ -299,7 +299,7 @@ $('#thumbmap').innerHTML = netSVG;
 { // an average weekday on the network, from the real hourly taps
   const c = $('#day'), top = Math.max(...S.flatMap(s => [...s.in, ...s.out])), paths = NET.map(n => ({ ...n, p: new Path2D(n.d) })); let h = 2.6, lastH = -1;
   const step = dt => {
-    if (act !== 0) return; h = (h + dt * .9) % 18; const [g, w, ht] = fit(c), wide = w >= 960, bw = wide ? Math.min(w * .66, (ht - 230) * W / H) : w * 1.25, k = bw / W, ox = wide ? w - bw - w * .015 : -w * .16, oy = wide ? 56 : 104, a = Math.floor(h), f = h - a;
+    if (act !== 0) return; h = (h + dt * .9) % 18; const [g, w, ht] = fit(c), wide = w >= 960, side = !wide && ht < 480 && w > ht, bw = wide ? Math.min(w * .66, (ht - 230) * W / H) : side ? Math.min(w * .6, (ht - 110) * W / H) : w * 1.25, k = bw / W, ox = wide || side ? w - bw - w * .015 : -w * .16, oy = wide ? 56 : side ? 44 : 104, a = Math.floor(h), f = h - a;
     g.save(); g.translate(ox, oy); g.scale(k, k); g.lineJoin = 'round'; for (const n of paths) { g.globalAlpha = .55; g.strokeStyle = n.color; g.lineWidth = n.thin ? 2.5 : 5; g.stroke(n.p); } g.globalAlpha = 1;
     for (const s of S) { const i = s.in[a] + (s.in[a + 1] - s.in[a]) * f, o = s.out[a] + (s.out[a + 1] - s.out[a]) * f, n = o - i, R = 2.4 + Math.sqrt(Math.abs(n) / top) * 34; g.fillStyle = n > 0 ? 'rgb(255 255 255 / .92)' : 'rgb(20 20 20 / .8)'; g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); g.arc(s.x, s.y, R, 0, 7); g.fill(); g.stroke(); }
     g.restore(); const hh = 5 + a; if (hh !== lastH) { lastH = hh; $('#hr').textContent = hh === 12 ? 'noon' : hh > 12 ? hh - 12 + 'pm' : hh + 'am'; }
@@ -417,6 +417,8 @@ function go() {
   t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (b) b.style.viewTransitionName = ''; });
 }
 addEventListener('click', () => { if (now === 'main') left = scrollY; }, true);
+addEventListener('touchstart', () => {}, { passive: true }); // iPhones only show a pressed look when the page listens for touches
+$('#skip').onclick = () => { const v = now === 'main' ? $('#' + here()) : view(now), h = v.querySelector('.bill.on h2') || v.querySelector('h1, h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); };
 $('#toplay').onclick = () => { mode(true); scrollTo({ top: $('.map2').getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); panel.querySelector('h3').focus({ preventScroll: true }); };
 [['toprd', 'prd'], ['totrap', 'traph'], ['tobot', 'tryh']].forEach(([b, id]) => $('#' + b).onclick = () => { const h = $('#' + id); scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); h.focus({ preventScroll: true }); });
 // ---------- The bird from my bag. birdOn() puts one on an edge of the page and plays its script ----------

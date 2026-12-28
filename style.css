@@ -152,6 +152,19 @@ html.hold *, html.hold *::before { animation-play-state: paused !important; }
 .bird { position: absolute; left: 0; bottom: 0; width: 3.1rem; height: auto; overflow: visible; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; will-change: transform; }
 .bird .o { stroke: var(--bark); stroke-width: 2.2; stroke-linejoin: round; } .bird .leg { fill: none; stroke: #F2B632; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; } .bird .leg.o { stroke: var(--bark); stroke-width: 8.6; }
 @media (max-width: 39.99rem) { .bird { width: 2.3rem; } .home .facts3 { margin-top: 2.3rem; } }
+/* A press gives a little, so a tap on a phone feels answered */
+a, button { -webkit-tap-highlight-color: transparent; } .go, .git, .s-next a, .pick button, .modes button, .tools button, .opts button, .next[type], .whole, .shut, .cats button, .icons a, .nx { transition: background .15s, color .15s, scale .15s; }
+:is(.go, .git, .s-next a, .pick button, .modes button, .tools button, .opts button:not(:disabled), .next[type], .whole, .shut, .cats button):active { scale: .96; } .icons a:active { scale: .86; } .nx:active, .row > :active { scale: .97; } .t:not(.big):has(.open:active) { scale: .975; }
+/* For keyboards: hidden until focused */
+.skip { position: fixed; z-index: 30; left: 1.25rem; top: .5rem; border: 0; border-radius: .25rem; padding: .7rem 1.2rem; background: #fff; color: var(--bark); font-weight: 700; outline-color: var(--sunset); } .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+/* A phone on its side: words left, picture right, small row along the bottom */
+@media (max-width: 59.99rem) and (max-height: 30rem) and (orientation: landscape) {
+  .txt { bottom: 6.6rem; right: 52%; } .txt h2 { font-size: 2.5rem; } .txt > p { margin-top: .5rem; font-size: .9375rem; line-height: 1.35; } .go, .git { padding-block: .6rem; }
+  .shelf { bottom: .8rem; } .shelf h3 { display: none; } .row > * { flex: 0 0 7.4rem; } .row b { font-size: .875rem; } .mini i { font-size: .6875rem; }
+  .clock { top: auto; bottom: 1rem; } .bill::before, .bill:has(> .art:not(.phone))::before { background: linear-gradient(90deg, #141414 40%, transparent 58%), linear-gradient(0deg, #141414 22%, transparent 40%); }
+  .bill > .art:not(.phone), .bill > .art.team { top: 3.2rem; width: 58%; height: calc(100svh - 3.2rem); } .phone.tgcard { z-index: 1; left: auto; right: 1.25rem; top: 3.6rem; width: 17rem; height: calc(100svh - 4.6rem); }
+}
+@media (max-height: 21rem) and (orientation: landscape) { .txt > p:not(.meta, .btns) { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; } #hold { display: none; } }
 
 .oops { position: fixed; z-index: 20; inset: auto 0 0; padding: .8rem 1.25rem; background: var(--bark); color: #fff; font-weight: 600; } .oops button { margin-left: .8rem; border: 0; border-radius: .25rem; background: #fff; color: var(--bark); font-weight: 700; padding: .5rem 1rem; }
