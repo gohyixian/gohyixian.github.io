@@ -401,9 +401,10 @@ addEventListener('keydown', e => { const d = { ArrowDown: 1, PageDown: 1, ArrowU
 $$('nav a').forEach(a => a.addEventListener('click', e => { if (now !== 'main') return; e.preventDefault(); history.replaceState(null, '', a.hash); travel($(a.hash).offsetTop); }));
 let fixT; addEventListener('resize', () => { const at3 = here(); spy(); clearTimeout(fixT); if (now === 'main') fixT = setTimeout(() => { if (now === 'main' && innerWidth >= 960) scrollTo({ top: $('#' + at3).offsetTop, behavior: 'instant' }); }, 120); });
 
+const home0 = document.title, NAMED = { mrt: 'Train Taps', nebula: 'Nebula X', japbot: 'JapBot' };
 function route() { const h = hash(); return h === 'gardens' ? (three(2), 'mrt') : PROJ.includes(h) ? h : 'main'; }
 function swap(to) {
-  $$('[data-view]').forEach(s => s.hidden = s.dataset.view !== to); now = to; root.classList.toggle('snap', to === 'main');
+  $$('[data-view]').forEach(s => s.hidden = s.dataset.view !== to); now = to; document.title = NAMED[to] ? NAMED[to] + ': Goh Yi Xian' : home0; root.classList.toggle('snap', to === 'main');
   if (to !== 'main') { mark('projects'); scrollTo({ top: 0, behavior: 'instant' }); if (to === 'mrt') frame(vb); return spy(); }
   const t = tabs.includes(hash()) ? hash() : 'home'; const home = $('#' + t).offsetTop; scrollTo({ top: t === 'projects' && keep !== null && Math.abs(keep - home) < innerHeight * .6 ? keep : home, behavior: 'instant' }); keep = null; spy();
 }
@@ -417,11 +418,11 @@ function go() {
 }
 addEventListener('click', () => { if (now === 'main') left = scrollY; }, true);
 $('#toplay').onclick = () => { mode(true); scrollTo({ top: $('.map2').getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); panel.querySelector('h3').focus({ preventScroll: true }); };
-$('#toprd').onclick = () => { const h = $('#prd'); scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); h.focus({ preventScroll: true }); };
+[['toprd', 'prd'], ['totrap', 'traph'], ['tobot', 'tryh']].forEach(([b, id]) => $('#' + b).onclick = () => { const h = $('#' + id); scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80, behavior: still ? 'instant' : 'smooth' }); h.focus({ preventScroll: true }); });
 // ---------- The bird from my bag. birdOn() puts one on an edge of the page and plays its script ----------
 const smooth = u => u * u * (3 - 2 * u), clip = (n, a, b) => Math.max(a, Math.min(b, n));
 function birdOn(host, plot, { watch = host, place = '', first } = {}) {
-  const stage = document.createElement('span'); stage.className = 'stage ' + place; stage.setAttribute('aria-hidden', true); host.prepend(stage);
+  const stage = document.createElement('span'); stage.className = 'perch ' + place; stage.setAttribute('aria-hidden', true); host.prepend(stage);
   stage.innerHTML = `<svg class="bird" viewBox="0 0 64 64"><g class="turn"><path class="leg o"/><path class="leg"/><g class="bod"><path class="o" d="M13 17C13 8 17 4 22.500 4C29 4 32 9 32 16L33 27C40 27 46 30 50 32C54 32.500 57 31 60 28.500C61 42 52 52 37 52C23 52 15 45 15.500 34C15.600 31 14 26 13 17Z" fill="#fff"/><path d="M32 36C40 34 46 36 49 39C46 45 39 47 34 44C31 42 30 38 32 36Z" fill="#E9DFD0"/><path class="o" d="M13 14.500L4.500 18.500Q8 22.500 13.800 21Z" fill="#F2B632"/><path d="M12.600 21.500C19 25 27 25 33.200 21.500L42 20.500L39.500 25.500L43.500 30.500L34.200 28.500C28 33.500 19 33.500 13.600 29.500Z" fill="#2F7A78"/><ellipse class="ey" cx="19.500" cy="14" rx="1.900" ry="2.100" fill="#33241B"/></g></g></svg>`;
   const b = stage.firstChild, turn = b.querySelector('.turn'), bod = b.querySelector('.bod'), legs = b.querySelectorAll('.leg'), ey = b.querySelector('.ey');
   const s = { stage, W: 50, room: 300, x: 0, y: -99, to: 1, face: 1, low: 0, shake: 0, shut: false, scared: false }; let v = 0, gone = 0, c = 0, cv = 0, air = 0, stride = 0, blink = 2;
